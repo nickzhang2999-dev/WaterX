@@ -1,0 +1,20 @@
+x-cds-project:
+  name: WaterX
+  description: "绿色低碳标杆厂测评 Demo"
+  repo: "https://github.com/nickzhang2999-dev/WaterX.git"
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - "./:/usr/share/nginx/html:ro"
+    ports:
+      - "80"
+    command: "nginx -g 'daemon off;'"
+    labels:
+      cds.path-prefix: "/"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6

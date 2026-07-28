@@ -1,20 +1,93 @@
 x-cds-project:
-  name: WaterX
-  description: "绿色低碳标杆厂测评 Demo"
+  name: WaterX Safety
+  description: "市政污水处理厂安全生产管理平台"
   repo: "https://github.com/nickzhang2999-dev/WaterX.git"
 
+x-cds-env:
+  DATABASE_USERNAME: "safety"
+  DATABASE_PASSWORD: "TODO: 由 CDS 项目环境变量注入"
+  POSTGRES_DB: "safety"
+  BOOTSTRAP_ADMIN_USERNAME: "platform_admin"
+  BOOTSTRAP_ADMIN_PASSWORD: "TODO: 由 CDS 项目环境变量注入"
+  FILE_STORAGE_DIR: "/app/data/uploads"
+
+x-cds-env-meta:
+  DATABASE_PASSWORD:
+    kind: required
+    hint: "PostgreSQL 数据库密码"
+  BOOTSTRAP_ADMIN_PASSWORD:
+    kind: required
+    hint: "首次启动管理员密码，至少 12 位"
+
 services:
-  web:
-    image: nginx:1.27-alpine
+  admin-web:
+    image: node:22-slim
+    working_dir: /app
     volumes:
-      - "./:/usr/share/nginx/html:ro"
+      - "./safety-platform:/app"
     ports:
-      - "80"
-    command: "nginx -g 'daemon off;'"
+      - "5173"
+    environment:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    command: "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @safety/admin-web dev --host 0.0.0.0 --port 5173"
     labels:
       cds.path-prefix: "/"
+      cds.readiness-timeout: "600"
+
+  mobile-h5:
+    image: node:22-slim
+    working_dir: /app
+    volumes:
+      - "./safety-platform:/app"
+    ports:
+      - "5174"
+    environment:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    command: "corepack enable && pnpm install --frozen-lockfile && pnpm --filter @safety/mobile-h5 dev --host 0.0.0.0 --port 5174"
+    labels:
+      cds.path-prefix: "/h5/"
+      cds.readiness-timeout: "600"
+
+  backend:
+    image: maven:3.9.9-eclipse-temurin-21
+    working_dir: /app
+    volumes:
+      - "./safety-platform/backend:/app"
+      - "safety_uploads:/app/data/uploads"
+    ports:
+      - "8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: "prod"
+      DATABASE_URL: "jdbc:postgresql://postgres:5432/${POSTGRES_DB}"
+      DATABASE_USERNAME: "${DATABASE_USERNAME}"
+      DATABASE_PASSWORD: "${DATABASE_PASSWORD}"
+      BOOTSTRAP_ADMIN_USERNAME: "${BOOTSTRAP_ADMIN_USERNAME}"
+      BOOTSTRAP_ADMIN_PASSWORD: "${BOOTSTRAP_ADMIN_PASSWORD}"
+      FILE_STORAGE_DIR: "${FILE_STORAGE_DIR}"
+    command: "mvn spring-boot:run -DskipTests"
+    depends_on:
+      - postgres
+    labels:
+      cds.path-prefix: "/api/"
+      cds.path-prefixes: "/api/,/actuator/"
+      cds.readiness-timeout: "900"
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB}"
+      POSTGRES_USER: "${DATABASE_USERNAME}"
+      POSTGRES_PASSWORD: "${DATABASE_PASSWORD}"
+    ports:
+      - "5432"
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
     healthcheck:
-      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 6
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres_data:
+  safety_uploads:

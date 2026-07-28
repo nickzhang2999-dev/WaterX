@@ -1,0 +1,12 @@
+.idea/
+.vscode/
+.DS_Store
+node_modules/
+dist/
+target/
+.env
+*.log
+*.tsbuildinfo
+data/
+.tools/
+.artifacts/

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿色低碳标杆厂测评 - 城镇污水处理厂</title>
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --bg-light: #f2f7fc;
+            --text-main: #333;
+            --text-muted: #666;
+            --border-color: #e5e7eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--text-main);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .hero-section { display: flex; gap: 20px; margin-top: 40px; margin-bottom: 50px; }
+        .hero-left {
+            flex: 0 0 32%;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,.02);
+        }
+        .hero-left h1 { font-size: 22px; margin-bottom: 15px; color: #111; line-height: 1.3; }
+        .hero-left p.desc { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; line-height: 1.8; }
+        .stat-item { display: flex; align-items: center; margin-bottom: 15px; }
+        .stat-icon { color: #198754; font-size: 24px; margin-right: 15px; font-weight: bold; }
+        .stat-value { font-size: 28px; font-weight: bold; margin-right: 8px; color: #111; }
+        .stat-label { font-size: 13px; color: var(--text-muted); }
+        .btn-primary {
+            display: block; width: 100%; text-align: center;
+            background-color: var(--primary-color); color: #fff;
+            padding: 12px 0; border-radius: 30px; text-decoration: none;
+            font-size: 16px; font-weight: 500; margin-top: 30px; transition: .3s;
+        }
+        .btn-primary:hover { background-color: #0b5ed7; }
+        .hero-right {
+            flex: 1; background-color: var(--bg-light); border-radius: 12px;
+            padding: 40px; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .diagram-container { display: flex; align-items: center; width: 100%; justify-content: center; gap: 30px; }
+        .diagram-root {
+            background: #fff; padding: 20px 28px; border-radius: 8px;
+            font-weight: bold; font-size: 20px; text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,.05); z-index: 2;
+        }
+        .diagram-branches { display: flex; flex-direction: column; gap: 12px; }
+        .diagram-branch {
+            background: #fff; padding: 10px 22px; border-radius: 6px; font-size: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,.03);
+            border-left: 4px solid var(--primary-color);
+        }
+        .diagram-branch:nth-child(2) { border-left-color: #198754; }
+        .diagram-branch:nth-child(3) { border-left-color: #0dcaf0; }
+        .diagram-branch:nth-child(4) { border-left-color: #fd7e14; }
+        .diagram-branch:nth-child(5) { border-left-color: #6f42c1; }
+        .section-header { text-align: center; margin: 60px 0 30px; }
+        .section-header h2 {
+            font-size: 24px; color: var(--primary-color);
+            display: inline-block; position: relative; padding-bottom: 10px;
+        }
+        .section-header h2::after {
+            content: ''; position: absolute; bottom: 0; left: 20%; right: 20%;
+            height: 3px; background-color: var(--primary-color);
+        }
+        .intro-text {
+            background-color: #fafafa; border-left: 4px solid var(--primary-color);
+            padding: 20px 25px; border-radius: 0 8px 8px 0;
+            margin-bottom: 40px; font-size: 14px; color: #444; line-height: 1.8;
+        }
+        .dimension-grid {
+            display: grid; grid-template-columns: repeat(5, 1fr);
+            gap: 16px; margin-bottom: 60px;
+        }
+        .card {
+            background: #fff; border-radius: 8px; padding: 26px 16px;
+            text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,.05);
+            border-top: 4px solid var(--primary-color); transition: transform .3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card-icon { font-size: 28px; margin-bottom: 13px; }
+        .card h3 { font-size: 16px; margin-bottom: 10px; color: var(--primary-color); }
+        .card p { font-size: 12px; color: var(--text-muted); line-height: 1.7; }
+        .value-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 20px; margin-bottom: 60px;
+        }
+        .value-card {
+            background: #fff; border: 1px solid var(--border-color); border-radius: 10px;
+            padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,.02);
+            display: flex; flex-direction: column;
+        }
+        .v-card-header { display: flex; align-items: center; margin-bottom: 15px; }
+        .v-icon {
+            width: 32px; height: 32px; background: var(--bg-light); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; margin-right: 12px; color: var(--primary-color);
+        }
+        .value-card h4 { font-size: 16px; color: var(--primary-color); }
+        .value-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; flex-grow: 1; }
+        .table-title {
+            font-size: 18px; margin-bottom: 15px;
+            border-left: 4px solid var(--primary-color); padding-left: 10px;
+        }
+        .table-container {
+            margin-bottom: 60px; background: #fff; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,.05); border: 1px solid var(--border-color);
+        }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th, td { padding: 15px 20px; border-bottom: 1px solid var(--border-color); }
+        th { background-color: #f8f9fa; font-weight: bold; color: #333; text-align: center; }
+        td { text-align: center; color: #555; }
+        td.text-left { text-align: left; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #fafbfc; }
+        .level-badge {
+            display: inline-block; min-width: 54px; padding: 4px 10px;
+            border-radius: 20px; background: var(--bg-light); color: var(--primary-color);
+            font-weight: bold;
+        }
+        .note {
+            font-size: 12px; color: #777; margin-top: -40px; margin-bottom: 60px;
+            line-height: 1.7;
+        }
+        @media (max-width: 900px) {
+            .hero-section { flex-direction: column; }
+            .hero-left { flex-basis: auto; }
+            .dimension-grid { grid-template-columns: repeat(2, 1fr); }
+            .value-grid { grid-template-columns: 1fr; }
+            .diagram-container { gap: 14px; }
+            .diagram-root { padding: 16px; font-size: 16px; }
+            .diagram-branch { padding: 9px 13px; font-size: 12px; }
+            .table-container { overflow-x: auto; }
+            table { min-width: 760px; }
+        }
+        @media (max-width: 520px) {
+            .dimension-grid { grid-template-columns: 1fr; }
+            .hero-right { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-section">
+            <div class="hero-left">
+                <h1>绿色低碳标杆厂测评-<br>城镇污水处理厂</h1>
+                <p class="desc">
+                    面向城镇污水处理厂的申报资格筛查与协同降碳绩效自评工具。依据国家政策文件和GB/T 46725—2025，帮助水厂识别申报条件、评价绩效等级、定位短板并准备证明材料。
+                </p>
+                <div class="stat-item">
+                    <span class="stat-icon">✓</span>
+                    <span class="stat-value">5</span>
+                    <span class="stat-label">个协同降碳评价维度</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">✓</span>
+                    <span class="stat-value">19</span>
+                    <span class="stat-label">项必选评价指标</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">✓</span>
+                    <span class="stat-value">5</span>
+                    <span class="stat-label">类创新特色加分项</span>
+                </div>
+                <a href="assessment.html" class="btn-primary">一键测评</a>
+            </div>
+            <div class="hero-right">
+                <div class="diagram-container">
+                    <div class="diagram-root">协同降碳<br>绩效评价</div>
+                    <div style="width:40px;border-top:2px dashed #bbb;"></div>
+                    <div class="diagram-branches">
+                        <div class="diagram-branch">污染控制（BOD₅、负荷率、削减指数）</div>
+                        <div class="diagram-branch">节能降耗（电耗、设备、药耗）</div>
+                        <div class="diagram-branch">能源优化（能源自给与清洁能源）</div>
+                        <div class="diagram-branch">资源循环（再生水、污泥、氮磷）</div>
+                        <div class="diagram-branch">管理协同（碳管理、数智化、厂网）</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header"><h2>绿色低碳标杆评价依据</h2></div>
+        <div class="intro-text">
+            GB/T 46725—2025《协同降碳绩效评价 城镇污水处理》于2025年10月31日发布、2026年2月1日起实施，适用于设计规模不小于1万m³/d的城镇污水处理厂运行期协同降碳绩效评价。工具同时结合发改办环资〔2024〕531号规定的已建厂申报门槛，将“是否具备申报条件”与“协同降碳绩效达到何种等级”分别判断。
+        </div>
+
+        <div class="dimension-grid">
+            <div class="card" style="border-top-color:#0d6efd;">
+                <div class="card-icon">💧</div><h3>污染控制</h3>
+                <p>评价进水BOD₅浓度、平均水力负荷率和污染物削减率综合指数，一级权重30%。</p>
+            </div>
+            <div class="card" style="border-top-color:#198754;">
+                <div class="card-icon">⚡</div><h3>节能降耗</h3>
+                <p>评价吨水电耗、节能设备占比及碳源、除磷和其他药剂消耗，一级权重30%。</p>
+            </div>
+            <div class="card" style="border-top-color:#0dcaf0;">
+                <div class="card-icon">🌱</div><h3>能源优化</h3>
+                <p>评价能源自给、污泥生物质能、污水余温及其他清洁能源利用，一级权重15%。</p>
+            </div>
+            <div class="card" style="border-top-color:#fd7e14;">
+                <div class="card-icon">♻️</div><h3>资源循环</h3>
+                <p>评价再生水利用、污泥无害化与资源化利用以及氮磷回收，一级权重15%。</p>
+            </div>
+            <div class="card" style="border-top-color:#6f42c1;">
+                <div class="card-icon">🧭</div><h3>管理协同</h3>
+                <p>评价碳排放核算与管理、数智化运行水平和厂网一体化运营，一级权重10%。</p>
+            </div>
+        </div>
+
+        <div class="section-header"><h2>产品能力与应用价值</h2></div>
+        <div class="value-grid">
+            <div class="value-card">
+                <div class="v-card-header"><div class="v-icon">🔍</div><h4>双轨资格判断</h4></div>
+                <p>申报门槛按实际日均处理量等条件判断，国标适用性按设计规模和基本要求判断，避免把申报资格与绩效等级混为一谈。</p>
+            </div>
+            <div class="value-card">
+                <div class="v-card-header"><div class="v-icon">🎯</div><h4>差异化评分</h4></div>
+                <p>根据南北方、厂型、设计规模和城市缺水属性匹配评分阈值，并分别处理BOD₅的mg/L申报增幅与百分比国标评分口径。</p>
+            </div>
+            <div class="value-card">
+                <div class="v-card-header"><div class="v-icon">📐</div><h4>统一数据口径</h4></div>
+                <p>明确电耗边界、药剂折算、污泥干物质量、能源折标煤等口径，提高评价结果的可比性。</p>
+            </div>
+            <div class="value-card">
+                <div class="v-card-header"><div class="v-icon">📎</div><h4>证据材料指引</h4></div>
+                <p>逐项提示运行报表、检测记录、仪表数据、发票、设备证明及管理文件；国标未给唯一分值的指标须结合证据人工核定。</p>
+            </div>
+            <div class="value-card">
+                <div class="v-card-header"><div class="v-icon">📊</div><h4>短板诊断</h4></div>
+                <p>自动识别主要低分指标，区分指标表现与材料缺口，为整改提升提供优先顺序。</p>
+            </div>
+            <div class="value-card">
+                <div class="v-card-header"><div class="v-icon">🏆</div><h4>申报准备</h4></div>
+                <p>形成绩效等级、重点问题和材料清单，支持水厂内部预审、改造谋划与正式申报准备。</p>
+            </div>
+        </div>
+
+        <div class="section-header"><h2>评价等级划分与指标体系</h2></div>
+        <h3 class="table-title">综合评价等级划分</h3>
+        <div class="table-container">
+            <table>
+                <thead><tr><th width="18%">评价等级</th><th>满足条件</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="level-badge">1级</span></td><td class="text-left">污染控制一级指标评分≥90，且综合评分≥90。</td></tr>
+                    <tr><td><span class="level-badge">2级</span></td><td class="text-left">污染控制一级指标评分＜90且综合评分≥90；或75≤综合评分＜90。</td></tr>
+                    <tr><td><span class="level-badge">3级</span></td><td class="text-left">60≤综合评分＜75。</td></tr>
+                    <tr><td><span class="level-badge">4级</span></td><td class="text-left">综合评分＜60。</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 class="table-title">五个一级指标及权重</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr><th width="8%">序号</th><th width="20%">一级指标</th><th width="12%">权重</th><th>二级指标构成</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td><strong>污染控制</strong></td><td>0.30</td><td class="text-left">进水BOD₅浓度、平均水力负荷率、污染物削减率综合指数</td></tr>
+                    <tr><td>2</td><td><strong>节能降耗</strong></td><td>0.30</td><td class="text-left">吨水电耗、节能设备占比、外加碳源、除磷药剂及其他药剂消耗</td></tr>
+                    <tr><td>3</td><td><strong>能源优化</strong></td><td>0.15</td><td class="text-left">能源自给率、污泥生物质能、污水余温热能及其他清洁能源利用</td></tr>
+                    <tr><td>4</td><td><strong>资源循环</strong></td><td>0.15</td><td class="text-left">再生水利用率、污泥无害化处置、污泥资源化利用、氮磷回收</td></tr>
+                    <tr><td>5</td><td><strong>管理协同</strong></td><td>0.10</td><td class="text-left">碳排放核算与管理、数智化运行水平、厂网一体化运营</td></tr>
+                    <tr><td>+</td><td><strong>创新特色</strong></td><td>最高10分</td><td class="text-left">5类创新特色做法，每类0～2分，在必选指标得分基础上加分</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">说明：定量指标依据GB/T 46725—2025附录B分档，同一评分区间采用线性插值并取整数分；对于标准仅规定评分区间或要求“根据替代比例加分”的指标，由填报人结合证明材料核定分值。测评结果用于内部自评、差距分析和材料准备，不替代主管部门审核、专家评审或第三方评价。</p>
+    </div>
+</body>
+</html>
